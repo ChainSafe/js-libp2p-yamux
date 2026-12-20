@@ -14,7 +14,7 @@ export interface DataFrame {
 }
 
 export function isDataFrame (frame: Frame): frame is DataFrame {
-  return frame.header.type === FrameType.Data && frame.data !== null
+  return frame.header.type === FrameType.Data && frame.data != null
 }
 
 // used to bit shift in decoding
