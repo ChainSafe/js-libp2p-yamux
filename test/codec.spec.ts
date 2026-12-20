@@ -1,3 +1,4 @@
+import { isDataFrame } from '../src/decode.js'
 import { expect } from 'aegir/chai'
 import { decodeHeader } from '../src/decode.js'
 import { encodeHeader } from '../src/encode.js'
@@ -28,4 +29,17 @@ describe('codec', () => {
       expect(decodeHeader(encodeHeader(header))).to.deep.equal(decodeHeaderNaive(encodeHeaderNaive(header)))
     })
   }
+})
+
+describe('isDataFrame', () => {
+  it('returns false when data is undefined', () => {
+    expect(isDataFrame({
+      header: {
+        type: FrameType.Data,
+        flag: 0,
+        streamID: 1,
+        length: 0
+      }
+    })).to.equal(false)
+  })
 })
